@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCxStore - Instant Valorant Points</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons for UI elements -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Custom styles to match the theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0D0D1A; /* Deep dark blue/black */
+            color: #E0E0E0; /* Light grey for text */
+            overflow-x: hidden;
+        }
+
+        /* Custom gradient for buttons and highlights */
+        .gradient-button {
+            background-image: linear-gradient(to right, #8A2BE2, #4A00E0);
+            transition: all 0.3s ease;
+        }
+        .gradient-button:hover {
+            box-shadow: 0 0 20px #8A2BE280;
+            transform: translateY(-2px);
+        }
+        
+        /* Custom gradient for text */
+        .gradient-text {
+            background: linear-gradient(to right, #A855F7, #6366F1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism effect for cards */
+        .glass-card {
+            background: rgba(23, 23, 39, 0.6); /* Semi-transparent dark bg */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        /* Animated background elements */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138,43,226,0.3) 0%, rgba(138,43,226,0) 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+        .shape1 { width: 400px; height: 400px; top: 10%; left: 5%; animation-duration: 25s; }
+        .shape2 { width: 300px; height: 300px; top: 60%; right: 10%; animation-duration: 30s; }
+        .shape3 { width: 200px; height: 200px; top: 30%; right: 25%; animation-duration: 18s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(40px, 60px); }
+            100% { transform: translate(0, 0); }
+        }
+        
+        /* Styling for the AI Chat */
+        .chat-bubble-user {
+            background-color: #4A00E0;
+            color: white;
+        }
+        .chat-bubble-ai {
+            background-color: #2a2a3e;
+        }
+        
+        /* Profile picture style */
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Animated Background -->
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">GCx<span class="gradient-text">Store</span></a>
+            <nav id="nav-links" class="hidden md:flex items-center space-x-8">
+                <a href="#products" class="text-gray-300 hover:text-white transition">Products</a>
+                <a href="#how-it-works" class="text-gray-300 hover:text-white transition">How It Works</a>
+                <a href="#ai-assistant" class="text-gray-300 hover:text-white transition">AI Assistant</a>
+            </nav>
+            <div id="auth-buttons" class="hidden md:flex items-center space-x-4">
+                 <!-- Auth buttons will be injected here by JS -->
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/80 backdrop-blur-sm">
+            <a href="#products" class="block py-2 px-6 text-white hover:bg-purple-800">Products</a>
+            <a href="#how-it-works" class="block py-2 px-6 text-white hover:bg-purple-800">How It Works</a>
+            <a href="#ai-assistant" class="block py-2 px-6 text-white hover:bg-purple-800">AI Assistant</a>
+             <div id="mobile-auth-links">
+                <!-- Mobile auth links will be injected here -->
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 text-center py-20 md:py-32">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                Instantly Power Up Your <span class="gradient-text">Valorant</span> Experience
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                Securely purchase Valorant Points via instant Riot Gift Card codes. Get back in the game without the wait.
+            </p>
+            <div class="mt-10">
+                <a href="#products" class="px-10 py-4 rounded-lg text-white font-bold text-lg gradient-button">
+                    View Packages
+                </a>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="container mx-auto px-6 py-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Choose Your Package</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">475 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="350">₹350</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('475 VP Gift Card', 350)">Buy Now</button>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300 border-2 border-purple-500 shadow-lg shadow-purple-500/20">
+                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</span>
+                    <h3 class="text-2xl font-bold text-white">1020 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="699">₹699</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('1020 VP Gift Card', 699)">Buy Now</button>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">2100 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="1399">₹1399</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('2100 VP Gift Card', 1399)">Buy Now</button>
+                </div>
+                <!-- Product Card 4 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">4400 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="2799">₹2799</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('4400 VP Gift Card', 2799)">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- How to Redeem Section -->
+            <div class="mt-20 text-center">
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-8">How to Redeem Your <span class="gradient-text">Riot Gift Card</span></h3>
+                <ol class="max-w-2xl mx-auto space-y-4 text-gray-300 text-left list-decimal list-inside">
+                    <li>Log in to the VALORANT game client.</li>
+                    <li>Click on the VALORANT Points icon located to the right of the Store tab.</li>
+                    <li>Select the <b class="text-white">Prepaid Cards & Codes</b> payment method.</li>
+                    <li>Enter the code you received from us in the chat.</li>
+                    <li>Press the "Submit" button to complete the transaction. Your points will be added to your account!</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="container mx-auto px-6 py-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16">
+                Get Your Code in <span class="gradient-text">3 Easy Steps</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="shopping-cart" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Select Package</h3>
+                    <p class="text-gray-400">Choose the Valorant Point gift card you need from our selection.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="send" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Finalize on Telegram</h3>
+                    <p class="text-gray-400">Confirm your order and get redirected to Telegram to finalize the purchase with us directly.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="zap" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Instant Code Delivery</h3>
+                    <p class="text-gray-400">Once payment is confirmed in chat, we'll send the Riot Gift Card code to you instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini AI Assistant Section -->
+        <section id="ai-assistant" class="container mx-auto px-6 py-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">
+                Ask our <span class="gradient-text">AI Assistant</span>
+            </h2>
+            <div class="glass-card rounded-xl max-w-3xl mx-auto p-6">
+                <div id="chat-window" class="h-80 overflow-y-auto mb-4 p-4 bg-gray-900/50 rounded-lg space-y-4">
+                    <!-- Chat messages will appear here -->
+                     <div class="flex justify-start">
+                        <div class="chat-bubble-ai p-3 rounded-lg max-w-md">
+                            <p>Hello! Ask me anything about Valorant skins, agents, or our gift cards.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <input type="text" id="chat-input" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ask about the best Vandal skin...">
+                    <button id="send-button" class="px-6 py-3 rounded-lg text-white font-semibold gradient-button">
+                        <i data-feather="send"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 mt-20">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <!-- Column 1: About Note -->
+                <div class="md:col-span-1">
+                    <h3 class="text-lg font-semibold text-white">About GCxStore</h3>
+                    <p class="mt-4 text-gray-400 text-sm">
+                        We are dedicated to providing the fastest and most secure way to top up your Valorant Points. Get back in the game with the skins you want, instantly.
+                    </p>
+                </div>
+
+                <!-- Column 2: Product Details (Placeholder) -->
+                 <div>
+                    <h3 class="text-lg font-semibold text-white">Our Products</h3>
+                    <ul class="mt-4 space-y-2 text-gray-400 text-sm">
+                        <li><a href="#products" class="hover:text-white">475 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">1020 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">2100 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">4400 VP Gift Card</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Contact Us</h3>
+                    <ul class="mt-4 space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="w-4 h-4 mr-3"></i>
+                            <a href="mailto:sam1632kham@gmail.com" class="hover:text-white transition-colors">sam1632kham@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="send" class="w-4 h-4 mr-3"></i>
+                            <a href="https://t.me/GUPPI1233" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@GUPPI1233</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 GCxStore. All rights reserved.</p>
+                <p class="text-xs mt-2">GCxStore is not affiliated with or endorsed by Riot Games.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modals -->
+    <!-- Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('profileModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white text-center">Your Profile</h2>
+            <form id="profile-form" class="mt-6 space-y-4">
+                <div class="flex flex-col items-center space-y-4">
+                    <img id="profile-pic-preview" src="https://placehold.co/100x100/171727/a855f7?text=DP" class="rounded-full profile-pic">
+                    <input type="file" id="profile-pic-upload" class="hidden" accept="image/*">
+                    <button type="button" onclick="document.getElementById('profile-pic-upload').click()" class="text-sm text-purple-400 hover:underline">Change Picture</button>
+                </div>
+                <div>
+                    <label for="profile-riot-id" class="text-sm font-medium text-gray-300">Riot ID</label>
+                    <input type="text" id="profile-riot-id" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="YourName#TAG">
+                </div>
+                <p id="profile-success" class="text-green-500 text-sm hidden">Profile updated successfully!</p>
+                <p id="profile-error" class="text-red-500 text-sm hidden"></p>
+                <button type="submit" class="w-full py-3 mt-4 rounded-lg text-white font-semibold gradient-button">Save Changes</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Purchase Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('confirmationModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white text-center">Confirm Your Purchase</h2>
+            <div class="mt-6 text-center">
+                <p class="text-lg text-gray-300">You are purchasing:</p>
+                <h3 id="modal-product-name" class="text-2xl font-bold gradient-text mt-2"></h3>
+            </div>
+            <div class="mt-6 flex items-center justify-center space-x-4">
+                <button onclick="updateQuantity(-1)" class="w-10 h-10 rounded-full gradient-button text-white font-bold text-xl">-</button>
+                <input id="quantity-input" type="number" value="1" min="1" class="w-20 text-center p-2 rounded-lg bg-gray-800 border border-gray-700 text-white">
+                <button onclick="updateQuantity(1)" class="w-10 h-10 rounded-full gradient-button text-white font-bold text-xl">+</button>
+            </div>
+            <div class="mt-6 text-center">
+                <p class="text-lg text-gray-300">Total Price:</p>
+                <h3 id="modal-total-price" class="text-3xl font-extrabold text-white mt-2"></h3>
+            </div>
+             <button onclick="handleProceedToTelegram()" class="w-full py-3 mt-8 rounded-lg text-white font-semibold gradient-button flex items-center justify-center space-x-2">
+                <span>Finalize on Telegram</span>
+                <i data-feather="arrow-right"></i>
+             </button>
+        </div>
+    </div>
+
+    <!-- Payment Instruction Modal -->
+    <div id="paymentInstructionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('paymentInstructionModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8 text-center" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white">Action Required</h2>
+            <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center my-6 mx-auto">
+                <i data-feather="send" class="w-10 h-10 text-white"></i>
+            </div>
+            <p class="text-gray-300">You have been redirected to Telegram.</p>
+            <p class="mt-2 text-gray-300">Please send the pre-filled message to finalize your order. You will receive a <b class="text-white">Riot Gift Card code</b> in the chat after payment is confirmed.</p>
+            <button onclick="closeModal('paymentInstructionModal')" class="w-full py-3 mt-8 rounded-lg text-white font-semibold gradient-button">Got it!</button>
+        </div>
+    </div>
+
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('registerModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white text-center">Create Account</h2>
+            <form id="register-form" class="mt-6 space-y-4">
+                <div>
+                    <label for="reg-email" class="text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" id="reg-email" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label for="reg-riotid" class="text-sm font-medium text-gray-300">Riot ID</label>
+                    <input type="text" id="reg-riotid" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="YourName#TAG">
+                </div>
+                <div>
+                    <label for="reg-password" class="text-sm font-medium text-gray-300">Password</label>
+                    <input type="password" id="reg-password" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="••••••••">
+                </div>
+                <p id="register-error" class="text-red-500 text-sm hidden"></p>
+                <button type="submit" class="w-full py-3 mt-4 rounded-lg text-white font-semibold gradient-button">Register</button>
+            </form>
+            <p class="text-center text-sm text-gray-400 mt-4">
+                Already have an account? <a href="#" class="font-medium text-purple-400 hover:underline" onclick="switchModal('registerModal', 'loginModal')">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('loginModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white text-center">Welcome Back</h2>
+            <form id="login-form" class="mt-6 space-y-4">
+                <div>
+                    <label for="login-email" class="text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" id="login-email" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label for="login-password" class="text-sm font-medium text-gray-300">Password</label>
+                    <input type="password" id="login-password" required class="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="••••••••">
+                </div>
+                 <p id="login-error" class="text-red-500 text-sm hidden"></p>
+                <button type="submit" class="w-full py-3 mt-4 rounded-lg text-white font-semibold gradient-button">Login</button>
+            </form>
+             <p class="text-center text-sm text-gray-400 mt-4">
+                Don't have an account? <a href="#" class="font-medium text-purple-400 hover:underline" onclick="switchModal('loginModal', 'registerModal')">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Firebase and App Logic -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc,
+            getDoc,
+            updateDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getStorage,
+            ref,
+            uploadBytes,
+            getDownloadURL
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // --- IMPORTANT: Paste your Firebase config here ---
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        // ---------------------------------------------------
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // --- UI Elements ---
+        const authButtons = document.getElementById('auth-buttons');
+        const mobileAuthLinks = document.getElementById('mobile-auth-links');
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const registerError = document.getElementById('register-error');
+        const loginError = document.getElementById('login-error');
+        const profileForm = document.getElementById('profile-form');
+        const profilePicPreview = document.getElementById('profile-pic-preview');
+        const profilePicUpload = document.getElementById('profile-pic-upload');
+        const profileRiotIdInput = document.getElementById('profile-riot-id');
+        const profileSuccessMsg = document.getElementById('profile-success');
+        const profileErrorMsg = document.getElementById('profile-error');
+
+
+        // --- Auth State Management ---
+        onAuthStateChanged(auth, user => {
+            updateUI(user);
+        });
+
+        function updateUI(user) {
+            if (user) {
+                // User is signed in
+                const profilePicUrl = user.photoURL || 'https://placehold.co/100x100/171727/a855f7?text=DP';
+                authButtons.innerHTML = `
+                    <button onclick="openModal('profileModal')" class="flex items-center space-x-2 cursor-pointer group">
+                        <img src="${profilePicUrl}" class="w-8 h-8 rounded-full object-cover border-2 border-transparent group-hover:border-purple-500 transition">
+                        <span class="text-gray-300 group-hover:text-white transition">My Profile</span>
+                    </button>
+                    <button id="logout-button" class="px-6 py-2 rounded-lg text-white font-semibold gradient-button">Logout</button>
+                `;
+                
+                mobileAuthLinks.innerHTML = `
+                     <a href="#" class="block py-2 px-6 text-white hover:bg-purple-800" onclick="openModal('profileModal')">My Profile</a>
+                     <a href="#" id="mobile-logout-button" class="block py-2 px-6 text-white hover:bg-purple-800">Logout</a>
+                `;
+
+                document.getElementById('logout-button').addEventListener('click', handleLogout);
+                document.getElementById('mobile-logout-button').addEventListener('click', handleLogout);
+                loadUserProfile();
+
+            } else {
+                // User is signed out
+                authButtons.innerHTML = `
+                    <button class="text-gray-300 hover:text-white transition" onclick="openModal('loginModal')">Login</button>
+                    <button class="px-6 py-2 rounded-lg text-white font-semibold gradient-button" onclick="openModal('registerModal')">Register</button>
+                `;
+                 mobileAuthLinks.innerHTML = `
+                    <a href="#" class="block py-2 px-6 text-white hover:bg-purple-800" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="block py-2 px-6 text-white hover:bg-purple-800" onclick="openModal('registerModal')">Register</a>
+                `;
+            }
+             feather.replace();
+        }
+
+
+        // --- Event Handlers ---
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const riotId = document.getElementById('reg-riotid').value;
+            
+            registerError.classList.add('hidden');
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Save user data to Firestore
+                await setDoc(doc(db, "users", user.uid), {
+                    email: user.email,
+                    riotId: riotId,
+                    photoURL: '' // Initialize with empty photoURL
+                });
+
+                closeModal('registerModal');
+                registerForm.reset();
+
+            } catch (error) {
+                console.error("Registration Error:", error.message);
+                registerError.textContent = error.message;
+                registerError.classList.remove('hidden');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            loginError.classList.add('hidden');
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                closeModal('loginModal');
+                loginForm.reset();
+            } catch (error) {
+                console.error("Login Error:", error.message);
+                loginError.textContent = "Invalid email or password.";
+                loginError.classList.remove('hidden');
+            }
+        });
+        
+        async function handleLogout() {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error("Logout Error:", error);
+            }
+        }
+        
+        // --- Profile Management ---
+        async function loadUserProfile() {
+            const user = auth.currentUser;
+            if (user) {
+                const userDocRef = doc(db, "users", user.uid);
+                const userDoc = await getDoc(userDocRef);
+
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    profileRiotIdInput.value = userData.riotId || '';
+                    profilePicPreview.src = userData.photoURL || 'https://placehold.co/100x100/171727/a855f7?text=DP';
+                }
+            }
+        }
+
+        profilePicUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    profilePicPreview.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            profileSuccessMsg.classList.add('hidden');
+            profileErrorMsg.classList.add('hidden');
+
+            const user = auth.currentUser;
+            if (!user) {
+                profileErrorMsg.textContent = "You must be logged in.";
+                profileErrorMsg.classList.remove('hidden');
+                return;
+            }
+
+            const newRiotId = profileRiotIdInput.value;
+            const file = profilePicUpload.files[0];
+
+            try {
+                let photoURL = user.photoURL;
+                // Upload new profile picture if one is selected
+                if (file) {
+                    const storageRef = ref(storage, `profile_pictures/${user.uid}/${file.name}`);
+                    const snapshot = await uploadBytes(storageRef, file);
+                    photoURL = await getDownloadURL(snapshot.ref);
+                }
+
+                // Update Firebase Auth profile
+                await updateProfile(user, {
+                    displayName: newRiotId, // We can store riotId in displayName
+                    photoURL: photoURL
+                });
+
+                // Update Firestore document
+                const userDocRef = doc(db, "users", user.uid);
+                await updateDoc(userDocRef, {
+                    riotId: newRiotId,
+                    photoURL: photoURL
+                });
+                
+                profileSuccessMsg.classList.remove('hidden');
+                // Refresh UI to show new profile pic in header
+                updateUI(user);
+
+            } catch (error) {
+                console.error("Profile Update Error:", error);
+                profileErrorMsg.textContent = error.message;
+                profileErrorMsg.classList.remove('hidden');
+            }
+        });
+
+
+        // --- Make modal functions global ---
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.switchModal = switchModal;
+        window.openConfirmationModal = openConfirmationModal;
+        window.updateQuantity = updateQuantity;
+        window.handleProceedToTelegram = handleProceedToTelegram;
+
+    </script>
+    
+    <script>
+        // --- This script is NOT a module, it's for global functions that don't need Firebase ---
+        feather.replace();
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Modal Handling
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                feather.replace();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+        
+        function switchModal(fromModalId, toModalId) {
+            closeModal(fromModalId);
+            openModal(toModalId);
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                closeModal('registerModal');
+                closeModal('loginModal');
+                closeModal('confirmationModal');
+                closeModal('paymentInstructionModal');
+                closeModal('profileModal');
+            }
+        });
+
+        // Purchase Confirmation Modal Logic
+        let currentProductPrice = 0;
+        const quantityInput = document.getElementById('quantity-input');
+        const productNameEl = document.getElementById('modal-product-name');
+        const totalPriceEl = document.getElementById('modal-total-price');
+
+        function openConfirmationModal(productName, price) {
+            currentProductPrice = price;
+            productNameEl.textContent = productName;
+            quantityInput.value = 1;
+            updateTotalPrice();
+            openModal('confirmationModal');
+        }
+
+        function updateQuantity(amount) {
+            let currentQuantity = parseInt(quantityInput.value);
+            currentQuantity += amount;
+            if (currentQuantity < 1) {
+                currentQuantity = 1;
+            }
+            quantityInput.value = currentQuantity;
+            updateTotalPrice();
+        }
+
+        function updateTotalPrice() {
+            const quantity = parseInt(quantityInput.value);
+            const total = quantity * currentProductPrice;
+            totalPriceEl.textContent = `₹${total}`;
+        }
+
+        quantityInput.addEventListener('change', updateTotalPrice);
+
+        function handleProceedToTelegram() {
+            const productName = productNameEl.textContent;
+            const quantity = quantityInput.value;
+            const totalPrice = totalPriceEl.textContent;
+            
+            const message = `Hello! I would like to purchase ${quantity}x ${productName}. Total amount: ${totalPrice}.`;
+            const encodedMessage = encodeURIComponent(message);
+            const telegramUrl = `https://t.me/GUPPI1233?text=${encodedMessage}`;
+
+            window.open(telegramUrl, '_blank');
+            closeModal('confirmationModal');
+            openModal('paymentInstructionModal');
+        }
+
+
+        // Gemini AI Chat Logic
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+
+        sendButton.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        async function sendMessage() {
+            const prompt = chatInput.value.trim();
+            if (prompt === '') return;
+
+            appendMessage(prompt, 'user');
+            chatInput.value = '';
+            
+            appendMessage('Thinking...', 'ai', true);
+
+            try {
+                let chatHistory = [{ role: "user", parts: [{ text: "You are a helpful assistant for a Valorant store that sells Riot Gift Card codes. Keep your answers concise and relevant to Valorant." + prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                const thinkingBubble = document.getElementById('thinking-bubble');
+                if(thinkingBubble) {
+                    thinkingBubble.remove();
+                }
+                
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    appendMessage(text, 'ai');
+                } else {
+                   appendMessage("Sorry, I couldn't get a response. Please try again.", 'ai');
+                }
+
+            } catch (error) {
+                 const thinkingBubble = document.getElementById('thinking-bubble');
+                if(thinkingBubble) {
+                    thinkingBubble.remove();
+                }
+                console.error("Error calling Gemini API:", error);
+                appendMessage("Sorry, something went wrong. Please check the console for details.", 'ai');
+            }
+        }
+
+        function appendMessage(text, sender, isLoading = false) {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.classList.add('flex', sender === 'user' ? 'justify-end' : 'justify-start');
+
+            const messageBubble = document.createElement('div');
+            messageBubble.classList.add('p-3', 'rounded-lg', 'max-w-md', sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai');
+            if (isLoading) {
+                messageBubble.id = 'thinking-bubble';
+            }
+            messageBubble.innerHTML = `<p>${text}</p>`;
+            
+            messageWrapper.appendChild(messageBubble);
+            chatWindow.appendChild(messageWrapper);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    </script>
+</body>
+</html>
